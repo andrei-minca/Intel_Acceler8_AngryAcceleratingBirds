@@ -1,0 +1,31 @@
+// Andrei Minca & Bogdan Ivascu
+// [Team - Angry Accelerating Birds]
+//
+Language			: C/C++
+Parallel paradigm	: OpenMP
+
+Description:
+	We chose C/C++ and OpenMP because in these two we have the most experience.
+	The serial algorithm considered is the Kadane 2-D algorithm.
+	For the parallel version we devise, from the Kadane 2-D algorithm, an algorithm with
+O(nMax*(nMax+1)/2 * nMin) complexity where:
+		> nMax is the maximum from nRows and nCols
+		> nMin is the minimum from nRows and nCols
+	The parallel version can compute nMax*(nMax+1)/2 simultaneous independent tasks as
+a O(nMin) complexity 1-D Kadane task.
+	For the parallel version to be that scalable we create, in a previous step, these tasks for further use.
+	The code sets the omp environment as static and the number of workers as given on runtime.
+	
+	In conclusion, we think a nMax*(nMax+1)/2 scalability is good enough.
+	
+Running:
+	./run nWorkers file1 file2 file3 ...
+
+Obs.: files must have only one "new line" final character as from the "new line" characters
+we deduce the number of rows nRows
+
+
+Resources:
+http://en.wikipedia.org/wiki/Maximum_subarray_problem
+https://sites.google.com/site/computationalthinking/kadanealgorithm
+http://www.google.ro/webhp?sourceid=chrome-instant&ie=UTF-8&ion=1&nord=1#hl=en&cp=64&gs_id=z&xhr=t&q=parallel+algorithms+for+maximum+subsequence+and+maximum+subarray&pf=p&sclient=psy-ab&nord=1&site=webhp&source=hp&pbx=1&oq=parallel+algorithms+for+maximum+subsequence+and+maximum+subarray&aq=0&aqi=g1&aql=&gs_sm=&gs_upl=&fp=1&ion=1&biw=1680&bih=965&bav=on.2,or.r_gc.r_pw.r_cp.,cf.osb&cad=b
